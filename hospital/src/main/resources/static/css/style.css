@@ -1,0 +1,148 @@
+/* -----------------------------
+   Global & Variables
+   ----------------------------- */
+:root{
+  --glass-bg: rgba(255,255,255,0.55);
+  --glass-border: rgba(255,255,255,0.6);
+  --accent: #4a90e2;
+  --muted: #7a8ca6;
+  --shadow-1: 0 8px 30px rgba(15,23,42,0.10);
+  --glass-blur: 10px;
+}
+
+/* Reset */
+*{box-sizing:border-box}
+body{
+  font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+  margin:0;
+  min-height:100vh;
+  background: linear-gradient(135deg,#e6f0ff 0%, #f8fbff 100%);
+  color:#243447;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* Root layout */
+#appRoot { min-height:100vh; display:flex; }
+
+/* Sidebar */
+.sidebar{
+  width:260px;
+  min-height:100vh;
+  padding:0;
+  transition: all .28s ease;
+  border-right: 1px solid rgba(255,255,255,0.06);
+  backdrop-filter: blur(var(--glass-blur));
+  background: linear-gradient(180deg, rgba(255,255,255,0.55), rgba(245,250,255,0.38));
+  box-shadow: var(--shadow-1);
+  position:relative;
+  z-index: 1000;
+}
+.sidebar.collapsed { width:82px; }
+.sidebar .brand{ display:flex; align-items:center; justify-content:center; gap:8px; color:var(--accent); font-weight:800; font-size:1.2rem; }
+.brand-icon{ font-size:1.6rem; background:linear-gradient(45deg,#fff, rgba(255,255,255,0.6)); padding:8px; border-radius:8px; color:var(--accent); box-shadow: 0 6px 18px rgba(74,144,226,0.08);}
+.sidebar .nav { margin-top:12px; }
+.sidebar .nav-link{
+  color:#123;
+  padding:12px 14px;
+  border-radius:10px;
+  margin:6px 6px;
+  color:#234;
+  transition: all .22s ease;
+}
+.sidebar .nav-link i{ width:22px; text-align:center; color:var(--accent);}
+.sidebar .nav-link:hover, .sidebar .nav-link.active{
+  background: linear-gradient(90deg, rgba(74,144,226,0.12), rgba(74,144,226,0.04));
+  box-shadow: 0 6px 18px rgba(74,144,226,0.06);
+  color:var(--accent);
+}
+
+/* Main area */
+.main-area{ flex:1; min-height:100vh; overflow:auto; }
+.topbar{ height:68px; background:transparent; border-bottom: none; margin-bottom:12px; }
+.topbar .navbar{ padding:0.5rem 0; }
+
+/* Container padding */
+.container-fluid{ padding: 24px; }
+
+/* Stat cards */
+.stat-card{
+  border-radius:16px;
+  padding:22px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+  color: white;
+  box-shadow: 0 10px 30px rgba(15,23,42,0.06);
+}
+.stat-card .stat-icon{ font-size:28px; opacity:.9; margin-bottom:8px;}
+.stat-number{ font-size:26px; font-weight:800; }
+.stat-label{ font-size:13px; opacity:.95; }
+
+/* Glass cards */
+.card{
+  border-radius:16px;
+  border:none;
+  box-shadow: 0 12px 30px rgba(17,24,39,0.06);
+  background: linear-gradient(180deg, rgba(255,255,255,0.80), rgba(250,255,255,0.60));
+}
+
+/* Floating form controls (use bootstrap .form-floating) adjustments */
+.form-floating > .form-control,
+.form-floating > .form-select {
+  border-radius: 12px;
+  padding: 1rem 0.9rem;
+  background: rgba(255,255,255,0.92);
+  box-shadow: inset 6px 6px 14px rgba(165,182,200,0.06);
+  border: 1px solid rgba(140,160,180,0.08);
+}
+
+/* Buttons */
+.btn{
+  border-radius: 12px;
+  font-weight:600;
+  transition: all .22s ease;
+}
+.btn-primary{
+  background: linear-gradient(90deg, #3a7bd5, #00d2ff);
+  border: none;
+  color: white;
+}
+.btn-outline-secondary{
+  background: transparent;
+  border: 1px solid rgba(80,90,110,0.08);
+  color: #334;
+}
+
+/* Lists */
+.list-group-item{
+  border-radius: 12px;
+  margin-bottom:10px;
+  border: none;
+  background: linear-gradient(180deg, #fff, #fbfdff);
+  box-shadow: 0 8px 20px rgba(20,30,50,0.04);
+  padding: 14px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+/* Empty states */
+.empty-state{ border: 1px dashed rgba(120,140,160,0.12); border-radius:12px; padding:16px; }
+
+/* Small controls */
+.badge{ font-weight:700; border-radius:8px; }
+
+/* Responsive */
+@media (max-width: 992px){
+  .sidebar{ position:fixed; transform: translateX(-110%); left:0; top:0; z-index:1200; }
+  .sidebar.show-mobile{ transform: translateX(0%); }
+  .sidebar.collapsed{ transform: translateX(-110%); }
+  #sidebarCollapse{ display:block; }
+}
+
+/* Animations */
+.card, .stat-card{ transform: translateY(0); transition: all .35s cubic-bezier(.2,.9,.2,1); }
+
+/* small helpers to hide empty lists on load */
+.d-none-important{ display:none !important; }

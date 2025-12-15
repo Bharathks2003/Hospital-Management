@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HospitalPro - Management Dashboard</title>
+
+  <!-- Bootstrap & Font Awesome -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Sidebar -->
+  <div class="d-flex" id="appRoot">
+    <aside id="sidebar" class="sidebar bg-glass">
+      <div class="sidebar-top text-center py-4">
+        <div class="brand">
+          <i class="fas fa-heartbeat brand-icon"></i>
+          <span class="brand-text">HospitalPro</span>
+        </div>
+        <small class="text-muted">Admin Dashboard</small>
+      </div>
+
+      <nav class="nav flex-column mt-4 px-2">
+        <a href="#" class="nav-link active" data-section="dashboard"><i class="fas fa-grid me-2"></i> Dashboard</a>
+        <a href="#" class="nav-link" data-section="patients"><i class="fas fa-user-injured me-2"></i> Patients</a>
+        <a href="#" class="nav-link" data-section="doctors"><i class="fas fa-user-md me-2"></i> Doctors</a>
+        <a href="#" class="nav-link" data-section="appointments"><i class="fas fa-calendar-check me-2"></i> Appointments</a>
+        <a href="#" class="nav-link" data-section="reports"><i class="fas fa-file-medical-alt me-2"></i> Reports</a>
+        <div class="mt-auto mb-4 px-2">
+          <button id="sidebarCollapse" class="btn btn-sm btn-outline-secondary w-100"><i class="fas fa-angle-left me-2"></i> Collapse</button>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Main content -->
+    <div class="flex-grow-1 main-area">
+      <!-- Top Navbar -->
+      <nav class="navbar topbar navbar-expand-lg navbar-dark bg-transparent">
+        <div class="container-fluid px-3">
+          <button id="mobileToggle" class="btn btn-outline-light d-lg-none me-2"><i class="fas fa-bars"></i></button>
+
+          <div class="d-flex align-items-center ms-auto">
+            <div class="me-3 text-white">
+              <small class="d-block">Welcome</small>
+              <strong>Dr. Admin</strong>
+            </div>
+            <div class="me-3">
+              <a class="btn btn-sm btn-light" href="#"><i class="fas fa-bell"></i><span class="badge bg-danger ms-1">3</span></a>
+            </div>
+            <div>
+              <button class="btn btn-sm btn-outline-light" id="logoutBtn"><i class="fas fa-sign-out-alt me-1"></i>Logout</button>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Content container -->
+      <div class="container-fluid p-4">
+        <!-- DASHBOARD (default) -->
+        <section id="dashboardSection">
+          <div class="row g-4 mb-4">
+            <div class="col-sm-6 col-md-3">
+              <div class="stat-card bg-primary text-white">
+                <div class="stat-icon"><i class="fas fa-user-injured"></i></div>
+                <div class="stat-number" id="totalPatients">0</div>
+                <div class="stat-label">Total Patients</div>
+              </div>
+            </div>
+            <div class="col-sm-6 col-md-3">
+              <div class="stat-card bg-success text-white">
+                <div class="stat-icon"><i class="fas fa-user-md"></i></div>
+                <div class="stat-number" id="totalDoctors">0</div>
+                <div class="stat-label">Active Doctors</div>
+              </div>
+            </div>
+            <div class="col-sm-6 col-md-3">
+              <div class="stat-card bg-warning text-dark">
+                <div class="stat-icon"><i class="fas fa-calendar-check"></i></div>
+                <div class="stat-number" id="todayAppointments">0</div>
+                <div class="stat-label">Today's Appointments</div>
+              </div>
+            </div>
+            <div class="col-sm-6 col-md-3">
+              <div class="stat-card bg-info text-white">
+                <div class="stat-icon"><i class="fas fa-chart-line"></i></div>
+                <div class="stat-number" id="totalRevenue">$12,450</div>
+                <div class="stat-label">Monthly Revenue</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card mb-4">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Quick Actions</h5>
+                <div>
+                  <button class="btn btn-outline-primary me-2" data-section="patients">Add Patient</button>
+                  <button class="btn btn-outline-success me-2" data-section="doctors">Add Doctor</button>
+                  <button class="btn btn-outline-warning" data-section="appointments">Schedule</button>
+                </div>
+              </div>
+              <p class="text-muted mt-2 mb-0">Use the left menu to navigate or the quick actions above.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- PATIENTS SECTION -->
+        <section id="patientsSection" class="d-none">
+          <div class="row g-4">
+            <div class="col-xl-5">
+              <div class="card h-100">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                  <div><i class="fas fa-user-injured me-2"></i><strong>Patients</strong></div>
+                  <span class="badge bg-primary" id="patientCount">0</span>
+                </div>
+                <div class="card-body">
+                  <div class="mb-3">
+                    <div class="input-group">
+                      <span class="input-group-text"><i class="fas fa-search"></i></span>
+                      <input id="patientSearch" type="text" class="form-control" placeholder="Search patients...">
+                    </div>
+                  </div>
+
+                  <form id="patientForm" novalidate>
+                    <input type="hidden" id="patientId" />
+                    <div class="form-floating mb-3">
+                      <input type="text" id="patientName" class="form-control" placeholder="Full Name" required />
+                      <label for="patientName">Full Name *</label>
+                    </div>
+                    <div class="row g-2 mb-3">
+                      <div class="col-6">
+                        <div class="form-floating">
+                          <input type="number" id="patientAge" class="form-control" placeholder="Age" min="0" max="120" required />
+                          <label for="patientAge">Age *</label>
+                        </div>
+                      </div>
+                      <div class="col-6">
+                        <div class="form-floating">
+                          <select id="patientGender" class="form-select" required>
+                            <option value="" disabled selected></option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                          </select>
+                          <label for="patientGender">Gender *</label>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                      <input type="tel" id="patientPhone" class="form-control" placeholder="Phone" pattern="^\+?\d{10,15}$" required />
+                      <label for="patientPhone">Phone Number *</label>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                      <button class="btn btn-outline-secondary flex-fill" type="reset"><i class="fas fa-rotate-left me-1"></i> Clear</button>
+                      <button class="btn btn-primary flex-fill" type="submit"><i class="fas fa-plus me-1"></i> Save Patient</button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-xl-7">
+              <div class="card h-100">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                  <strong>Patient List</strong>
+                  <button id="patientRefresh" class="btn btn-sm btn-outline-primary"><i class="fas fa-sync-alt"></i></button>
+                </div>
+                <div class="card-body">
+                  <ul class="list-group list-group-flush" id="patientList"></ul>
+                  <div class="empty-state text-center py-4 text-muted d-none" id="patientEmpty">
+                    <i class="fas fa-users fa-2x mb-2 opacity-50"></i>
+                    <p>No patients yet. Add your first patient above.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- DOCTORS SECTION -->
+        <section id="doctorsSection" class="d-none">
+          <div class="row g-4">
+            <div class="col-xl-5">
+              <div class="card h-100">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                  <div><i class="fas fa-user-md me-2"></i><strong>Doctors</strong></div>
+                  <span class="badge bg-success" id="doctorCount">0</span>
+                </div>
+                <div class="card-body">
+                  <div class="mb-3">
+                    <div class="input-group">
+                      <span class="input-group-text"><i class="fas fa-search"></i></span>
+                      <input id="doctorSearch" type="text" class="form-control" placeholder="Search doctors...">
+                    </div>
+                  </div>
+
+                  <form id="doctorForm" novalidate>
+                    <input type="hidden" id="doctorId" />
+                    <div class="form-floating mb-3">
+                      <input type="text" id="doctorName" class="form-control" placeholder="Name" required />
+                      <label for="doctorName">Doctor Name *</label>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                      <input type="text" id="doctorSpecialization" class="form-control" placeholder="Specialization" required />
+                      <label for="doctorSpecialization">Specialization *</label>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                      <input type="tel" id="doctorPhone" class="form-control" placeholder="Phone" pattern="^\+?\d{10,15}$" required />
+                      <label for="doctorPhone">Phone Number *</label>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                      <button class="btn btn-outline-secondary flex-fill" type="reset"><i class="fas fa-rotate-left me-1"></i> Clear</button>
+                      <button class="btn btn-success flex-fill" type="submit"><i class="fas fa-plus me-1"></i> Save Doctor</button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-xl-7">
+              <div class="card h-100">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                  <strong>Doctor List</strong>
+                  <button id="doctorRefresh" class="btn btn-sm btn-outline-success"><i class="fas fa-sync-alt"></i></button>
+                </div>
+                <div class="card-body">
+                  <ul class="list-group list-group-flush" id="doctorList"></ul>
+                  <div class="empty-state text-center py-4 text-muted d-none" id="doctorEmpty">
+                    <i class="fas fa-user-md fa-2x mb-2 opacity-50"></i>
+                    <p>No doctors yet. Add your first doctor above.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- APPOINTMENTS SECTION -->
+        <section id="appointmentsSection" class="d-none">
+          <div class="row g-4">
+            <div class="col-xl-5">
+              <div class="card h-100">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                  <div><i class="fas fa-calendar-check me-2"></i><strong>Schedule Appointment</strong></div>
+                  <span class="badge bg-warning" id="appointmentCount">0</span>
+                </div>
+                <div class="card-body">
+                  <div class="mb-3">
+                    <div class="input-group">
+                      <span class="input-group-text"><i class="fas fa-search"></i></span>
+                      <input id="appointmentSearch" type="text" class="form-control" placeholder="Search appointments...">
+                    </div>
+                  </div>
+
+                  <form id="appointmentForm" novalidate>
+                    <input type="hidden" id="appointmentId" />
+                    <div class="form-floating mb-3">
+                      <input type="datetime-local" id="appointmentDate" class="form-control" placeholder="Date & Time" required />
+                      <label for="appointmentDate">Date & Time *</label>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                      <select id="appointmentPatientId" class="form-select" required>
+                        <option value="" disabled selected></option>
+                      </select>
+                      <label for="appointmentPatientId">Patient *</label>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                      <select id="appointmentDoctorId" class="form-select" required>
+                        <option value="" disabled selected></option>
+                      </select>
+                      <label for="appointmentDoctorId">Doctor *</label>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                      <select id="appointmentStatus" class="form-select">
+                        <option value="" disabled selected>Status</option>
+                        <option value="Scheduled">Scheduled</option>
+                        <option value="Completed">Completed</option>
+                        <option value="Cancelled">Cancelled</option>
+                      </select>
+                      <label for="appointmentStatus">Status</label>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                      <button class="btn btn-outline-secondary flex-fill" type="reset"><i class="fas fa-rotate-left me-1"></i> Clear</button>
+                      <button class="btn btn-warning flex-fill text-dark" type="submit"><i class="fas fa-plus me-1"></i> Schedule</button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-xl-7">
+              <div class="card h-100">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                  <strong>Appointment List</strong>
+                  <button id="appointmentRefresh" class="btn btn-sm btn-outline-warning"><i class="fas fa-sync-alt"></i></button>
+                </div>
+                <div class="card-body">
+                  <ul class="list-group list-group-flush" id="appointmentList"></ul>
+                  <div class="empty-state text-center py-4 text-muted d-none" id="appointmentEmpty">
+                    <i class="fas fa-calendar-plus fa-2x mb-2 opacity-50"></i>
+                    <p>No appointments yet. Schedule your first appointment above.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Reports (placeholder) -->
+        <section id="reportsSection" class="d-none">
+          <div class="card">
+            <div class="card-body">
+              <h5>Reports & Analytics (coming soon)</h5>
+              <p class="text-muted">This area will hold charts, CSV exports and basic analytics.</p>
+            </div>
+          </div>
+        </section>
+
+      </div> <!-- container-fluid -->
+    </div> <!-- main-area -->
+  </div> <!-- appRoot -->
+
+  <!-- Edit / Confirm Modal (generic) -->
+  <div class="modal fade" id="confirmModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Confirm</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body" id="confirmModalBody">Are you sure?</div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" id="confirmModalOk" class="btn btn-danger">Yes, Delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast area -->
+  <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 2000;">
+    <div id="appToast" class="toast align-items-center text-bg-dark border-0" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body" id="appToastBody">Saved</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Core JS (keeps your app.js untouched) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Tiny UI helper: sidebar toggle, section routing, toast helper, confirm modal -->
+  <script>
+    (function(){
+      const sidebar = document.getElementById('sidebar');
+      const root = document.getElementById('appRoot');
+      const mobileToggle = document.getElementById('mobileToggle');
+      const sidebarCollapse = document.getElementById('sidebarCollapse');
+      const navLinks = document.querySelectorAll('#sidebar .nav-link');
+      const sections = {
+        dashboard: document.getElementById('dashboardSection'),
+        patients: document.getElementById('patientsSection'),
+        doctors: document.getElementById('doctorsSection'),
+        appointments: document.getElementById('appointmentsSection'),
+        reports: document.getElementById('reportsSection')
+      };
+
+      function showSection(name) {
+        Object.values(sections).forEach(s => s.classList.add('d-none'));
+        const sec = sections[name];
+        if(sec) sec.classList.remove('d-none');
+        // highlight nav
+        navLinks.forEach(l => l.classList.toggle('active', l.dataset.section===name));
+      }
+
+      navLinks.forEach(l=>{
+        l.addEventListener('click', (e)=>{
+          e.preventDefault();
+          const s = l.dataset.section;
+          showSection(s);
+        });
+      });
+
+      // Quick actions in top card
+      document.querySelectorAll('[data-section]').forEach(btn=>{
+        btn.addEventListener('click', (e)=>{
+          const s = btn.dataset.section;
+          showSection(s);
+        });
+      });
+
+      // sidebar collapse
+      sidebarCollapse.addEventListener('click', ()=> {
+        sidebar.classList.toggle('collapsed');
+        root.classList.toggle('sidebar-collapsed');
+      });
+      mobileToggle.addEventListener('click', ()=> {
+        sidebar.classList.toggle('show-mobile');
+      });
+
+      // small helpers: toast and confirm
+      const toastEl = document.getElementById('appToast');
+      const toast = new bootstrap.Toast(toastEl);
+      window.showToast = (msg) => {
+        document.getElementById('appToastBody').textContent = msg;
+        toast.show();
+      };
+
+      // confirm modal
+      const confirmModal = new bootstrap.Modal(document.getElementById('confirmModal'));
+      let confirmCallback = null;
+      window.showConfirm = (message, okLabel='Yes', danger=true) => {
+        document.getElementById('confirmModalBody').textContent = message;
+        document.getElementById('confirmModalOk').textContent = okLabel;
+        document.getElementById('confirmModalOk').classList.toggle('btn-danger', danger);
+        confirmModal.show();
+        return new Promise(resolve => {
+          confirmCallback = (ok) => {
+            confirmModal.hide();
+            resolve(ok);
+            confirmCallback = null;
+          };
+        });
+      };
+      document.getElementById('confirmModalOk').addEventListener('click', ()=> {
+        if(confirmCallback) confirmCallback(true);
+      });
+
+      // default landing
+      showSection('dashboard');
+    })();
+  </script>
+
+  <!-- YOUR EXISTING app.js (must be present) -->
+  <script src="js/app.js"></script>
+</body>
+</html>
